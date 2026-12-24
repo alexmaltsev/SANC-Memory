@@ -1,0 +1,14 @@
+﻿Parameter sets,Four-component,Without three currents,Full model
+Tested,10000,10000,10000
+Dormant in the control simulation,7324,9311,4536
+Valid runs during and after stimulation,6735,9311,4536
+≥1 AP during stimulation,6023,7517,3455
+≥2 APs after stimulation (memory),219,399,69
+≥2 APs after the first 250 ms,205,356,54
+≥2 APs after the first second,156,303,32
+Transient responses,121,93,26
+One AP per stimulus cycle,10,2,63
+Control voltage below −20 mV,217,399,53
+Memory confirmed with LSODA,218,398,69
+After junctional SR reset,153,364,61
+With SR pumping inhibited,1,0,7

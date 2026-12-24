@@ -1,0 +1,11 @@
+{
+  "total": 399,
+  "valid": 399,
+  "nsr_gain": 399,
+  "lost_reset": 399,
+  "lost_network": 399,
+  "lost_junction": 35,
+  "transfer": 323,
+  "pump_captured": 399,
+  "lost_pump": 399
+}

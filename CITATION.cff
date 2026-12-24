@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+type: software
+license: CC0-1.0
+title: "SANC-Memory: Sarcoplasmic Reticulum Calcium Loading Encodes Short-Term Memory in Cardiac Pacemaker Cells"
+repository-code: "https://github.com/alexmaltsev/SANC-Memory"
+message: "Please cite the paper and record the Git commit used for your analysis."
+authors:
+  - name: "SANC-Memory contributors"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "He"
+      given-names: "Isabella K."
+    - family-names: "Okamura"
+      given-names: "Akihiro"
+    - family-names: "Wang"
+      given-names: "Michael"
+    - family-names: "Lakatta"
+      given-names: "Edward G."
+    - family-names: "Maltsev"
+      given-names: "Victor A."
+  title: "Sarcoplasmic Reticulum Calcium Loading Encodes Short-Term Memory in Cardiac Pacemaker Cells"
+  journal: "bioRxiv"
+  doi: "10.64898/2026.12.17.774833"
+  year: 2026
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.17.774833v1"

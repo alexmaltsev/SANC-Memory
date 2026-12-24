@@ -1,0 +1,12 @@
+{
+  "baseline_valid": 10000,
+  "quiet": 7324,
+  "drive_valid": 7189,
+  "response": 219,
+  "robust": 206,
+  "transient": 120,
+  "activated": 6213,
+  "both_positive": 219,
+  "new_positive": [],
+  "lost_positive": []
+}

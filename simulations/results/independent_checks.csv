@@ -1,0 +1,4 @@
+arch,key,adaptive_stim,gpu_stim,adaptive_post,gpu_post,adaptive_reset,adaptive_transfer,adaptive_off,adaptive_off_post,control_APs,pre_APs
+full,2667,40,40,5,5,0,30,40,0,0,0
+minus3,3089,37,37,3,3,0,2,40,0,0,0
+minimal,3355,20,20,11,11,0,1,20,0,0,0

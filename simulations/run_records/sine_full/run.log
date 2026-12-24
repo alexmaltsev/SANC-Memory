@@ -1,0 +1,22 @@
+NVIDIA RTX A6000 runtime=11080 ; n=4536 dt_ms=0.01 sample_us=1000 drive_s=10 total_s=20
+1 of 20 s | excluded 0 | sec_wall 37.0265 | wall 37.0265
+2 of 20 s | excluded 0 | sec_wall 36.2061 | wall 73.2327
+3 of 20 s | excluded 0 | sec_wall 35.9527 | wall 109.186
+4 of 20 s | excluded 0 | sec_wall 36.2224 | wall 145.408
+5 of 20 s | excluded 0 | sec_wall 36.1903 | wall 181.599
+6 of 20 s | excluded 0 | sec_wall 36.2134 | wall 217.812
+7 of 20 s | excluded 0 | sec_wall 36.1687 | wall 253.981
+8 of 20 s | excluded 0 | sec_wall 36.1809 | wall 290.162
+9 of 20 s | excluded 0 | sec_wall 35.9754 | wall 326.138
+10 of 20 s | excluded 0 | sec_wall 36.1867 | wall 362.324
+11 of 20 s | excluded 0 | sec_wall 35.7417 | wall 398.066
+12 of 20 s | excluded 0 | sec_wall 35.5822 | wall 433.649
+13 of 20 s | excluded 0 | sec_wall 36.1815 | wall 469.831
+14 of 20 s | excluded 0 | sec_wall 36.1004 | wall 505.931
+15 of 20 s | excluded 0 | sec_wall 35.4692 | wall 541.401
+16 of 20 s | excluded 0 | sec_wall 35.8114 | wall 577.212
+17 of 20 s | excluded 0 | sec_wall 35.616 | wall 612.828
+18 of 20 s | excluded 0 | sec_wall 35.4117 | wall 648.24
+19 of 20 s | excluded 0 | sec_wall 36.0456 | wall 684.286
+20 of 20 s | excluded 0 | sec_wall 35.5934 | wall 719.879
+complete_s 719.882

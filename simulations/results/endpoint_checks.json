@@ -1,0 +1,53 @@
+[
+  {
+    "arch": "minimal",
+    "n": 219,
+    "one_AP_each_cycle": 10,
+    "responder_minus10": 219,
+    "responder_minus20": 217,
+    "late_response": 156,
+    "late_and_quiet_control": 153,
+    "reference_ok": 66,
+    "transient": 121,
+    "transient_reference": 43,
+    "delayed_250": 205,
+    "APs_every_cycle_delayed250": 10,
+    "median_pre_Vm_mV": -83.70593851180246,
+    "median_offset_interval_ms": 562.1887776792664,
+    "min_offset_interval_ms": 302.36041698950976
+  },
+  {
+    "arch": "minus3",
+    "n": 399,
+    "one_AP_each_cycle": 2,
+    "responder_minus10": 399,
+    "responder_minus20": 399,
+    "late_response": 303,
+    "late_and_quiet_control": 303,
+    "reference_ok": 2,
+    "transient": 93,
+    "transient_reference": 2,
+    "delayed_250": 356,
+    "APs_every_cycle_delayed250": 2,
+    "median_pre_Vm_mV": -54.55527578913128,
+    "median_offset_interval_ms": 320.91623947423795,
+    "min_offset_interval_ms": 269.5500292485722
+  },
+  {
+    "arch": "full",
+    "n": 69,
+    "one_AP_each_cycle": 63,
+    "responder_minus10": 53,
+    "responder_minus20": 53,
+    "late_response": 32,
+    "late_and_quiet_control": 16,
+    "reference_ok": 61,
+    "transient": 26,
+    "transient_reference": 25,
+    "delayed_250": 54,
+    "APs_every_cycle_delayed250": 48,
+    "median_pre_Vm_mV": -43.48492640535864,
+    "median_offset_interval_ms": 274.088435114345,
+    "min_offset_interval_ms": 257.4409617188703
+  }
+]

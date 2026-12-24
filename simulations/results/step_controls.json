@@ -1,0 +1,152 @@
+{
+  "minimal": {
+    "n": 219,
+    "valid": 219,
+    "respond": 219,
+    "during": {
+      "counts_agree": 216,
+      "n_at_least_two": 219,
+      "criterion_changes": 0
+    },
+    "post": {
+      "counts_agree": 212,
+      "n_at_least_two": 219,
+      "criterion_changes": 0
+    },
+    "delayed": {
+      "counts_agree": 211,
+      "n_at_least_two": 206,
+      "criterion_changes": 1
+    },
+    "reset": {
+      "counts_agree": 219,
+      "n_at_least_two": 5,
+      "criterion_changes": 0
+    },
+    "transfer": {
+      "counts_agree": 214,
+      "n_at_least_two": 95,
+      "criterion_changes": 0
+    },
+    "network_reset": {
+      "counts_agree": 219,
+      "n_at_least_two": 3,
+      "criterion_changes": 0
+    },
+    "junction_reset": {
+      "counts_agree": 215,
+      "n_at_least_two": 154,
+      "criterion_changes": 3
+    },
+    "pump_off_during": {
+      "counts_agree": 219,
+      "n_at_least_two": 219,
+      "criterion_changes": 0
+    },
+    "pump_off_post": {
+      "counts_agree": 219,
+      "n_at_least_two": 1,
+      "criterion_changes": 0
+    }
+  },
+  "minus3": {
+    "n": 399,
+    "valid": 399,
+    "respond": 399,
+    "during": {
+      "counts_agree": 389,
+      "n_at_least_two": 399,
+      "criterion_changes": 0
+    },
+    "post": {
+      "counts_agree": 387,
+      "n_at_least_two": 399,
+      "criterion_changes": 0
+    },
+    "delayed": {
+      "counts_agree": 385,
+      "n_at_least_two": 355,
+      "criterion_changes": 1
+    },
+    "reset": {
+      "counts_agree": 399,
+      "n_at_least_two": 0,
+      "criterion_changes": 0
+    },
+    "transfer": {
+      "counts_agree": 388,
+      "n_at_least_two": 322,
+      "criterion_changes": 5
+    },
+    "network_reset": {
+      "counts_agree": 399,
+      "n_at_least_two": 0,
+      "criterion_changes": 0
+    },
+    "junction_reset": {
+      "counts_agree": 381,
+      "n_at_least_two": 363,
+      "criterion_changes": 5
+    },
+    "pump_off_during": {
+      "counts_agree": 399,
+      "n_at_least_two": 399,
+      "criterion_changes": 0
+    },
+    "pump_off_post": {
+      "counts_agree": 399,
+      "n_at_least_two": 0,
+      "criterion_changes": 0
+    }
+  },
+  "full": {
+    "n": 69,
+    "valid": 69,
+    "respond": 69,
+    "during": {
+      "counts_agree": 69,
+      "n_at_least_two": 69,
+      "criterion_changes": 0
+    },
+    "post": {
+      "counts_agree": 69,
+      "n_at_least_two": 69,
+      "criterion_changes": 0
+    },
+    "delayed": {
+      "counts_agree": 69,
+      "n_at_least_two": 54,
+      "criterion_changes": 0
+    },
+    "reset": {
+      "counts_agree": 69,
+      "n_at_least_two": 16,
+      "criterion_changes": 0
+    },
+    "transfer": {
+      "counts_agree": 68,
+      "n_at_least_two": 53,
+      "criterion_changes": 0
+    },
+    "network_reset": {
+      "counts_agree": 68,
+      "n_at_least_two": 16,
+      "criterion_changes": 0
+    },
+    "junction_reset": {
+      "counts_agree": 68,
+      "n_at_least_two": 61,
+      "criterion_changes": 0
+    },
+    "pump_off_during": {
+      "counts_agree": 69,
+      "n_at_least_two": 69,
+      "criterion_changes": 0
+    },
+    "pump_off_post": {
+      "counts_agree": 69,
+      "n_at_least_two": 7,
+      "criterion_changes": 0
+    }
+  }
+}

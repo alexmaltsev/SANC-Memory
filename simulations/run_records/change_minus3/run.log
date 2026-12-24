@@ -1,0 +1,12 @@
+NVIDIA RTX A6000 runtime=11080 ; n=1596 dt_ms=0.01 sample_us=1000 drive_s=0 total_s=10
+1 of 10 s | excluded 0 | sec_wall 35.6922 | wall 35.6922
+2 of 10 s | excluded 0 | sec_wall 34.7668 | wall 70.4593
+3 of 10 s | excluded 0 | sec_wall 35.1464 | wall 105.606
+4 of 10 s | excluded 0 | sec_wall 35.6289 | wall 141.235
+5 of 10 s | excluded 0 | sec_wall 34.6261 | wall 175.861
+6 of 10 s | excluded 0 | sec_wall 35.1348 | wall 210.996
+7 of 10 s | excluded 0 | sec_wall 35.7281 | wall 246.724
+8 of 10 s | excluded 0 | sec_wall 35.1717 | wall 281.896
+9 of 10 s | excluded 0 | sec_wall 35.143 | wall 317.039
+10 of 10 s | excluded 0 | sec_wall 35.819 | wall 352.858
+complete_s 352.859

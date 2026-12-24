@@ -1,0 +1,14 @@
+arch,key,intervention,coarse,fine,adaptive,adaptive_matches_coarse,adaptive_matches_fine,quiet,stim_count,coarse_post,fine_post,adaptive_post,coarse_network_reset,fine_network_reset,adaptive_network_reset
+minus3,4096,transfer,2,1,2,1,0,1,35,2,2,2,0,0,0
+minus3,4268,transfer,0,2,2,0,1,1,37,5,6,6,0,0,0
+minus3,4389,transfer,0,26,0,1,0,1,35,26,26,26,0,0,0
+minus3,5699,transfer,2,0,0,0,1,1,35,6,5,5,0,0,0
+minus3,6778,transfer,2,1,2,1,0,1,36,4,3,4,0,0,0
+minimal,1267,junction_reset,0,2,2,0,1,1,27,3,2,1,0,0,0
+minimal,3579,junction_reset,23,0,22,1,0,1,29,23,23,23,0,0,0
+minimal,7989,junction_reset,0,25,25,0,1,1,28,25,25,25,0,0,0
+minus3,4288,junction_reset,24,0,0,0,1,1,33,25,25,25,0,0,0
+minus3,4499,junction_reset,4,0,0,0,1,1,34,4,4,4,0,0,0
+minus3,5167,junction_reset,24,0,24,1,0,1,36,24,24,24,0,0,0
+minus3,7557,junction_reset,0,4,4,0,1,1,38,4,4,4,0,0,0
+minus3,7798,junction_reset,0,27,27,0,1,1,35,27,27,27,0,0,0

@@ -1,0 +1,80 @@
+{
+  "control": {
+    "counts": [
+      0,
+      0,
+      0
+    ],
+    "max_abs_delta_ms": 0.0
+  },
+  "sine": {
+    "counts": [
+      0,
+      20,
+      11
+    ],
+    "max_abs_delta_ms": 1.573852159708622e-08
+  },
+  "uptake_off": {
+    "counts": [
+      0,
+      20,
+      0
+    ],
+    "max_abs_delta_ms": 9.894307595459395e-09
+  },
+  "reset_SR": {
+    "counts": [
+      0,
+      20,
+      0
+    ],
+    "max_abs_delta_ms": 1.573852159708622e-08
+  },
+  "transfer_SR": {
+    "counts": [
+      0,
+      0,
+      1
+    ],
+    "max_abs_delta_ms": 4.547473508864641e-10
+  },
+  "reset_nsr": {
+    "counts": [
+      0,
+      20,
+      0
+    ],
+    "max_abs_delta_ms": 1.573852159708622e-08
+  },
+  "reset_jsr": {
+    "counts": [
+      0,
+      20,
+      14
+    ],
+    "max_abs_delta_ms": 1.6338930208803504e-08
+  },
+  "CaNSR_mM": [
+    0.67421337819089,
+    1.3663199658941
+  ],
+  "V0.5": {
+    "counts": [
+      0,
+      20,
+      1
+    ],
+    "max_abs_delta_ms": 1.0027534358414414e-08,
+    "max_abs_delta_mM": 5.959486149009763e-08
+  },
+  "V2": {
+    "counts": [
+      0,
+      20,
+      17
+    ],
+    "max_abs_delta_ms": 1.1645795439108042e-08,
+    "max_abs_delta_mM": 5.9574914779148e-08
+  }
+}

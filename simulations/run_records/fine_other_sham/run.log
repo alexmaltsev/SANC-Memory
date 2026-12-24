@@ -1,0 +1,37 @@
+NVIDIA RTX A6000 runtime=11080 ; n=468 dt_ms=0.005 sample_us=500 drive_s=0 total_s=35
+1 of 35 s | excluded 0 | sec_wall 39.4172 | wall 39.4172
+2 of 35 s | excluded 0 | sec_wall 37.3914 | wall 76.8088
+3 of 35 s | excluded 0 | sec_wall 38.6569 | wall 115.466
+4 of 35 s | excluded 0 | sec_wall 39.2907 | wall 154.757
+5 of 35 s | excluded 0 | sec_wall 40.592 | wall 195.349
+6 of 35 s | excluded 0 | sec_wall 40.8729 | wall 236.222
+7 of 35 s | excluded 0 | sec_wall 41.4068 | wall 277.629
+8 of 35 s | excluded 0 | sec_wall 46.0103 | wall 323.639
+9 of 35 s | excluded 0 | sec_wall 40.8964 | wall 364.536
+10 of 35 s | excluded 0 | sec_wall 40.8992 | wall 405.435
+11 of 35 s | excluded 0 | sec_wall 44.4277 | wall 449.863
+12 of 35 s | excluded 0 | sec_wall 41.7768 | wall 491.64
+13 of 35 s | excluded 0 | sec_wall 37.3852 | wall 529.025
+14 of 35 s | excluded 0 | sec_wall 40.1008 | wall 569.126
+15 of 35 s | excluded 0 | sec_wall 42.8732 | wall 612
+16 of 35 s | excluded 0 | sec_wall 40.5903 | wall 652.59
+17 of 35 s | excluded 0 | sec_wall 36.2028 | wall 688.793
+18 of 35 s | excluded 0 | sec_wall 35.303 | wall 724.096
+19 of 35 s | excluded 0 | sec_wall 39.4681 | wall 763.564
+20 of 35 s | excluded 0 | sec_wall 42.4008 | wall 805.965
+21 of 35 s | excluded 0 | sec_wall 40.0698 | wall 846.035
+22 of 35 s | excluded 0 | sec_wall 44.2397 | wall 890.275
+23 of 35 s | excluded 0 | sec_wall 52.4662 | wall 942.741
+24 of 35 s | excluded 0 | sec_wall 42.5645 | wall 985.306
+25 of 35 s | excluded 0 | sec_wall 45.0685 | wall 1030.37
+26 of 35 s | excluded 0 | sec_wall 40.411 | wall 1070.79
+27 of 35 s | excluded 0 | sec_wall 35.5371 | wall 1106.32
+28 of 35 s | excluded 0 | sec_wall 37.7398 | wall 1144.06
+29 of 35 s | excluded 0 | sec_wall 39.9851 | wall 1184.05
+30 of 35 s | excluded 0 | sec_wall 43.9534 | wall 1228
+31 of 35 s | excluded 0 | sec_wall 42.12 | wall 1270.12
+32 of 35 s | excluded 0 | sec_wall 39.8211 | wall 1309.94
+33 of 35 s | excluded 0 | sec_wall 39.2635 | wall 1349.21
+34 of 35 s | excluded 0 | sec_wall 40.6476 | wall 1389.85
+35 of 35 s | excluded 0 | sec_wall 38.5661 | wall 1428.42
+complete_s 1428.42

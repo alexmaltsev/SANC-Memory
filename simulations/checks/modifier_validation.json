@@ -1,0 +1,23 @@
+{
+  "minimal": {
+    "n": 108,
+    "matching_eligible": 108,
+    "joint": 89,
+    "matching_post": 89,
+    "matching_stim": 89
+  },
+  "minus3": {
+    "n": 108,
+    "matching_eligible": 108,
+    "joint": 108,
+    "matching_post": 108,
+    "matching_stim": 108
+  },
+  "full": {
+    "n": 108,
+    "matching_eligible": 108,
+    "joint": 55,
+    "matching_post": 55,
+    "matching_stim": 55
+  }
+}

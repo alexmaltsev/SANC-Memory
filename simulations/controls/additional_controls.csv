@@ -1,0 +1,22 @@
+Study,Condition,Step_ms,Criterion,Cells_meeting_criterion,Cells_tested
+Figure 12B follow-up,"gCaL x 1, SR intact",0.01,APs during 5 to 35 s > 0,0,219
+Figure 12B follow-up,"gCaL x 1, SR off",0.01,APs during 5 to 35 s > 0,1,219
+Figure 12B follow-up,"gCaL x 1.2, SR intact",0.01,APs during 5 to 35 s > 0,204,219
+Figure 12B follow-up,"gCaL x 1.2, SR off",0.01,APs during 5 to 35 s > 0,0,219
+Figure 12B follow-up,"gCaL x 1.2, SR off",0.005,APs during 5 to 35 s > 0,0,219
+Figure 9D-E,5 to 5 pA,0.01,APs from 0 to 10 s >= 2,13,13
+Figure 9D-E,5 to 5 pA,0.01,APs from 0.25 to 10 s >= 2,9,13
+Figure 9D-E,5 to 10 pA,0.01,APs from 0 to 10 s >= 2,0,13
+Figure 9D-E,5 to 10 pA,0.01,APs from 0.25 to 10 s >= 2,0,13
+Figure 9D-E,10 to 5 pA,0.01,APs from 0 to 10 s >= 2,13,13
+Figure 9D-E,10 to 5 pA,0.01,APs from 0.25 to 10 s >= 2,9,13
+Figure 9D-E,10 to 10 pA,0.01,APs from 0 to 10 s >= 2,0,13
+Figure 9D-E,10 to 10 pA,0.01,APs from 0.25 to 10 s >= 2,0,13
+Figure 9D-E,5 to 5 pA,0.005,APs from 0 to 10 s >= 2,13,13
+Figure 9D-E,5 to 5 pA,0.005,APs from 0.25 to 10 s >= 2,9,13
+Figure 9D-E,5 to 10 pA,0.005,APs from 0 to 10 s >= 2,0,13
+Figure 9D-E,5 to 10 pA,0.005,APs from 0.25 to 10 s >= 2,0,13
+Figure 9D-E,10 to 5 pA,0.005,APs from 0 to 10 s >= 2,13,13
+Figure 9D-E,10 to 5 pA,0.005,APs from 0.25 to 10 s >= 2,9,13
+Figure 9D-E,10 to 10 pA,0.005,APs from 0 to 10 s >= 2,0,13
+Figure 9D-E,10 to 10 pA,0.005,APs from 0.25 to 10 s >= 2,0,13

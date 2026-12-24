@@ -1,0 +1,4 @@
+model1,model2,both_activated_and_quiet,both_respond,response_model1_only,response_model2_only,responses1_lost_eligibility_2,responses2_lost_eligibility_1
+minimal,minus3,5094,32,180,58,0,309
+minimal,full,2753,0,40,53,179,16
+minus3,full,2566,0,22,69,377,0

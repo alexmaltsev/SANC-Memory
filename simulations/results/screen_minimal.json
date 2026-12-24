@@ -1,0 +1,18 @@
+{
+  "arch": "minimal",
+  "n_grid": 10000,
+  "valid": 10000,
+  "baseline_no_crossings": 7324,
+  "pre_and_sham_silent": 7324,
+  "stim_valid": 6735,
+  "stimulated_at_least_one": 6023,
+  "at_least_20": 5056,
+  "response": 219,
+  "robust": 205,
+  "transient": 121,
+  "parent_reference": 361,
+  "strict": 43,
+  "response_among_eligible_active": 0.036360617632409095,
+  "sr_increased": 219,
+  "loaded_transient": 121
+}
