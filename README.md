@@ -6,29 +6,23 @@
 
 [Watch Movie S1 in full resolution](preview/Movie_S1.mp4)
 
-## Run the complete study
+## Setup
 
-From the repository root in Windows PowerShell, run
+On Windows, install 64-bit Python 3.12 with the Python launcher. A full run also requires an NVIDIA GPU, [CUDA and Visual Studio Build Tools](simulations/README.md#simulation-environment), and [FFmpeg with libx264 and Arial](simulations/RENDERING.md#rendering-environment). The first run sets up Python packages automatically.
+
+## Run everything
+
+Open PowerShell in the repository folder and run
 
 ~~~powershell
 .\reproduce.cmd
 ~~~
 
-This command runs the simulations for Figures 7–13, calculates Tables 1–3, checks the results and renders Movies S1 and S2. Each run creates a new folder under `reproductions`. It contains the figures, CSV tables, MP4 movies, a log and the simulation files. The original recordings remain unchanged.
-
-Install 64-bit Python 3.12 with the Windows Python launcher, the [CUDA and Visual Studio build tools](simulations/README.md#simulation-environment), and [FFmpeg with libx264 and Arial](simulations/RENDERING.md#rendering-environment). The command creates a local Python environment and installs the required packages. Allow several hours and tens of GB of free disk space. Use `.\reproduce.cmd --check` to check the setup before starting.
-
-To regenerate the figures, tables and movies from the published recordings without a GPU or compiler, run `.\reproduce.cmd --saved`. To choose a new output folder, append `--output E:\SANC-run`.
-
-## From isolated cells to coupled cells
-
-This repository contains the simulations for Figures 7–13, Tables 1–3 and Movies S1 and S2. We examined how SR calcium accumulated during stimulation contributes to subsequent firing in isolated and coupled sinoatrial node cells.
-
-In [Movie S2](preview/Movie_S2.mp4), spontaneously firing cells excite their dormant neighbors. When we applied acetylcholine to the central cells, the previously dormant cells helped sustain firing. The central cell still fired first.
+This runs the simulations, analyzes the recordings and produces **Figures 7–13, Tables 1–3 and Movies S1–S2**. Each run has its own folder under `reproductions`. Allow at least a day on a shared GPU and tens of GB of disk space.
 
 ## Jupyter notebooks
 
-Open a notebook below to view the saved results on GitHub. To run the analyses locally, follow the [Jupyter setup instructions](notebooks/README.md). All seven notebooks use the files in this repository and run without a GPU.
+For an interactive analysis, run `.\reproduce.cmd --notebooks`. Each notebook opens with the published recordings. Change `source` to `'simulate'` to run that study or enter the folder of a completed run. Work through the cells to analyze the data and save the figures and tables. [Notebook instructions](notebooks/README.md)
 
 | Paper | Notebook | What it shows |
 |---|---|---|
@@ -40,20 +34,7 @@ Open a notebook below to view the saved results on GitHub. To run the analyses l
 | Figure 12B–C | [L-type calcium current](notebooks/06_calcium_channels.ipynb) | Effects of conductance and voltage dependence of activation |
 | Figure 13 · Movie S2 | [Local acetylcholine exposure](notebooks/07_local_ach.ipynb) | Firing and current flow between central and peripheral cells |
 
-## Repository guide
-
-To run a single pacemaker cell on the CPU, start with the [Figure 10 example](simulations/README.md#run-a-single-cell). To recreate Figures 7–13 from the saved data, follow the [plotting instructions](simulations/README.md#reproduce-the-figures).
-
-| Directory | Contents |
-|---|---|
-| [notebooks](notebooks/) | Python analyses with saved plots and numerical checks |
-| [simulations](simulations/README.md) | Model code, dependencies and instructions for checking the results |
-| [simulations/results](simulations/results/) | Parameter searches, AP counts, voltage and SR calcium recordings |
-| [simulations/common_pool_extension](simulations/common_pool_extension/README.md) | Single-cell and coupled-cell simulations for the holding-current, channel and acetylcholine experiments |
-| [simulations/controls](simulations/controls/README.md) | Numerical controls for SR cycling and the timing of post-stimulus APs |
-| [preview](preview/) | Both movies and their [captions](preview/Movie_captions.txt) |
-
-[Run the CUDA parameter search](simulations/GRID.md) · [Render the movies](simulations/RENDERING.md) · [Data and reproducibility](simulations/README.md#data-and-reproducibility)
+[Simulation methods and commands](simulations/README.md) · [Movie S1](preview/Movie_S1.mp4) · [Movie S2](preview/Movie_S2.mp4) · [Captions](preview/Movie_captions.txt)
 
 ## Citation and sources
 

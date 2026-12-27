@@ -49,17 +49,19 @@ def prepare(work, saved):
         (work / folder).mkdir(exist_ok=True)
 
 
-def tables(work, out):
+def table1(work, out):
     # The verification script prints one column of recomputed counts per model.
     counts = sp.check_output([sys.executable, '-B', 'verify_table1.py'], cwd=work, text=True)
     columns = [json.loads(line.split(' ', 1)[1]) for line in counts.splitlines()]
     with (work / 'Table_1.csv').open(encoding='utf-8-sig') as f:
         header, *labels = csv.reader(f)
     write(out / 'Table_1.csv', header, zip([r[0] for r in labels], *columns, strict=True))
+
+
+def table2(work, out):
     tests = work / EXT / 'results'
     trials = rows(tests / 'three_hz.csv')
-    pairs = rows(work / 'paired_exchange/paired_counts.tsv')
-    two, three = [], []
+    two = []
     for code, name in MODELS.items():
         for bias in (['0', '5', '10'] if code == 'full' else ['0']):
             group = [r for r in trials if r['arch'] == code and r['bias'] == bias]
@@ -69,12 +71,18 @@ def tables(work, out):
                         len(group), len(dormant), sum(r['every'] == '1' for r in dormant),
                         len(memory), sum(int(r['reset_nsr']) >= 2 for r in memory),
                         sum(int(r['off_post']) >= 2 for r in memory)])
+    write(out / 'Table_2.csv', ['Model', 'Intervention', 'Tested', 'Dormant', 'One AP per cycle',
+          'Memory', 'After network SR reset', 'Uptake blocked'], two)
+
+
+def table3(work, out):
+    pairs = rows(work / 'paired_exchange/paired_counts.tsv')
+    three = []
+    for code, name in MODELS.items():
         group = [r for r in pairs if r['model'] == code]
         three.append([name, len(group), *[sum(int(r[k]) >= 2 for r in group)
                       for k in ('network_reset_APs', 'combined_reset_APs', 'transfer_APs')],
                       sum(int(r['transfer_APs']) > int(r['post_APs']) for r in group)])
-    write(out / 'Table_2.csv', ['Model', 'Intervention', 'Tested', 'Dormant', 'One AP per cycle',
-          'Memory', 'After network SR reset', 'Uptake blocked'], two)
     write(out / 'Table_3.csv', ['Model', 'Memory', 'Network SR reset', 'Both compartments reset',
           'Transfer', 'More APs after transfer'], three)
 
@@ -104,20 +112,7 @@ def check(saved):
     print('Verified input files.', flush=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--saved', action='store_true', help='use published recordings instead of running simulations')
-    parser.add_argument('--check', action='store_true', help='check software and input files, then stop')
-    parser.add_argument('--output', type=Path, help='new output directory')
-    args = parser.parse_args()
-    check(args.saved)
-    if args.check:
-        return
-    out = (args.output or ROOT / 'reproductions' / datetime.now().strftime('%Y%m%d-%H%M%S')).resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    print('Output directory', out, flush=True)
-    work = out / 'simulations'
-    prepare(work, args.saved)
+def runner(work, out):
     env = dict(os.environ, SANC_FIGURE_DIR=str(out), PYTHONUTF8='1', PYTHONUNBUFFERED='1')
     env['PATH'] = str(Path(sys.executable).parent) + os.pathsep + env['PATH']
 
@@ -134,14 +129,33 @@ def main():
                 log.flush()
                 result = sp.run(cmd, cwd=work / folder, env=env, stdout=log, stderr=sp.STDOUT)
             if result.returncode:
-                raise SystemExit(f'{line.strip()} failed. See {out / "run.log"}')
+                raise RuntimeError(f'{line.strip()} failed. See {out / "run.log"}')
 
+    return run
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--saved', action='store_true', help='use published recordings instead of running simulations')
+    parser.add_argument('--check', action='store_true', help='check software and input files, then stop')
+    parser.add_argument('--output', type=Path, help='new output directory')
+    args = parser.parse_args()
+    check(args.saved)
+    if args.check:
+        return
+    out = (args.output or ROOT / 'reproductions' / datetime.now().strftime('%Y%m%d-%H%M%S')).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    print('Output directory', out, flush=True)
+    work = out / 'simulations'
+    prepare(work, args.saved)
+    run = runner(work, out)
     if not args.saved:
         simulate(work, run)
     run('.', 'verify_exchange.py')
     run('controls', 'summary.py')
     run(EXT, 'verify_recordings.py')
-    tables(work, out)
+    for export in (table1, table2, table3):
+        export(work, out)
     run('.', 'redraw.py')
     run(EXT, 'newfigs.py\nlocal_ach.py\ns1.py render\ns2.py render')
     for n in (1, 2):
@@ -229,52 +243,75 @@ def currents(folder):
           'key dormant_at AP_5_5 AP_10_10 AP_5_10 AP_10_5 control_5_10 control_10_5'.split(), data)
 
 
-def simulate(work, run):
-    run('.', """run_grid.cmd
-        fine.py minimal
-        fine_grid.py
-        fine_controls.py
-        modifiers.py
-        modifier_analysis.py
-        matched.py
-        matched_check.py
-        volume_grid.py
-        volume_example.py extract
-        build_reference.cmd
-        verify_cell.py
-        duration.py
-        volume_example.py adaptive
-        volume_followup.py
-        build_generic.cmd
-        independent.py
-        withdrawal.py
-        boundary_checks.py
-        adaptive_controls.py 5""")
-    grid_exports(work, work / 'runs')
-    exchange(work)
-    for name in ('matched_summary.csv', 'switch_protocol.csv', 'switch_summary.json',
-                 'volume_example_extended.csv'):
-        shutil.copyfile(work / 'results' / name, work / EXT / name)
-    run(EXT, """compile.cmd
-        trial.py
-        fine_hold.py
-        extended.py
-        at_offset.py
-        volume3.py
-        build_iso.py
-        iso.cmd
-        iso_scan.py
-        iso_fine.py
-        confirm.py
-        second.py
-        dose.py""")
-    currents(work / EXT / 'results')
-    run('controls', 'compile.cmd')
-    run('controls/sr_check', """compile.cmd
-        intact.py 100
-        run.py 100
-        fine.py 200
-        single.py 200""")
+
+def stages(work, run):
+    def copy(*files):
+        for name in files:
+            shutil.copyfile(work / 'results' / name, work / EXT / name)
+
+    def reference():
+        run('.', 'build_reference.cmd\nverify_cell.py\nduration.py\nvolume_example.py adaptive\nvolume_followup.py')
+        copy('volume_example_extended.csv')
+
+    def matched():
+        run('.', 'matched.py\nmatched_check.py')
+        copy('matched_summary.csv')
+
+    def withdrawal():
+        run('.', 'withdrawal.py')
+        copy('switch_protocol.csv', 'switch_summary.json')
+
+    def holding():
+        run(EXT, 'trial.py\nfine_hold.py\nextended.py\nat_offset.py')
+        currents(work / EXT / 'results')
+
+    def controls():
+        run('controls', 'compile.cmd')
+        run('controls/sr_check', 'compile.cmd\nintact.py 100\nrun.py 100\nfine.py 200\nsingle.py 200')
+
+    # The insertion order is the command-line run order.
+    return {
+        'grid': ([], lambda: run('.', 'run_grid.cmd')),
+        'fine': (['grid'], lambda: run('.', 'fine.py minimal')),
+        'fine_grid': (['fine'], lambda: run('.', 'fine_grid.py')),
+        'fine_controls': (['fine'], lambda: run('.', 'fine_controls.py')),
+        'modifiers': (['grid'], lambda: run('.', 'modifiers.py\nmodifier_analysis.py')),
+        'matched': (['grid'], matched),
+        'volume_grid': (['fine_grid'], lambda: run('.', 'volume_grid.py')),
+        'volume_traces': (['matched'], lambda: run('.', 'volume_example.py extract')),
+        'reference': (['volume_traces'], reference),
+        'generic': ([], lambda: run('.', 'build_generic.cmd')),
+        'independent': (['generic', 'grid'], lambda: run('.', 'independent.py')),
+        'withdrawal': (['generic', 'grid'], withdrawal),
+        'adaptive': (['generic', 'fine_controls'], lambda: run('.', 'boundary_checks.py\nadaptive_controls.py 5')),
+        'traces': (['matched'], lambda: grid_exports(work, work / 'runs')),
+        'exchange': (['adaptive'], lambda: exchange(work)),
+        'solver': ([], lambda: run(EXT, 'compile.cmd')),
+        'holding': (['solver', 'withdrawal'], holding),
+        'volume': (['solver'], lambda: run(EXT, 'volume3.py')),
+        'channels': (['solver', 'withdrawal'], lambda: run(EXT, 'build_iso.py\niso.cmd\niso_scan.py\niso_fine.py')),
+        'ach': (['solver'], lambda: run(EXT, 'confirm.py\nsecond.py\ndose.py')),
+        'controls': (['traces'], controls),
+    }
+
+
+def simulate(work, run, selected=None):
+    plan = stages(work, run)
+    done = work / 'checks' / 'completed'
+    done.mkdir(exist_ok=True)
+
+    def execute(name):
+        marker = done / name
+        if marker.exists():
+            return
+        requirements, action = plan[name]
+        for required in requirements:
+            execute(required)
+        action()
+        marker.touch()
+
+    for name in selected or plan:
+        execute(name)
 
 
 if __name__ == '__main__':

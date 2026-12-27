@@ -9,7 +9,7 @@ def events(v):
  t=i-v[i]/(v[i+1]-v[i])
  assert np.all(np.diff(t)>=100)
  return t
-def checks():
+def holding():
  a=rows('three_hz');b=rows('fine_full')
  assert len(a)==387 and len(b)==183
  f=[r for r in a if r['arch']=='full']
@@ -29,8 +29,12 @@ def checks():
   exception=r['key'] in ('2667','2859')
   assert (int(r['post'])>=2)==(exception or r['after']=='5')
   assert (int(r['control_APs'])>0)==(r['key']=='2667' and r['during']=='10' and r['after']=='5')
+
+def channels():
  for a,b in zip(rows('isoforms'),rows('iso_fine')):
   assert all(a[k]==b[k] for k in ['bias','frac','reference_AP','dormant','post','reset_nsr'])
+
+def ach():
  for k in ['map','square','finer','quarter','middle','late','strong']:
   x=dict(np.load(D/(k+'.npz')))
   count=lambda tag:np.array([len(events(v)) for v in x[tag][:,:,0].T])
@@ -63,4 +67,8 @@ def checks():
  with open(D/'fig13_junctions.csv','w',newline='') as h:
   out=csv.writer(h);out.writerow(['phase','central_crossing_ms_from_ACh','delay_corner_ms','mean_pA_inward_per_junction_150_to_50_ms_before_crossing']);out.writerows(beats)
  print('Validated')
-if __name__=='__main__':checks()
+if __name__=='__main__':
+ import sys
+ checks={'holding':holding,'channels':channels,'ach':ach}
+ for name in sys.argv[1:] or checks:
+  checks[name]()
