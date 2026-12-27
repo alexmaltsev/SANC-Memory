@@ -6,6 +6,20 @@
 
 [Watch Movie S1 in full resolution](preview/Movie_S1.mp4)
 
+## Run the complete study
+
+From the repository root in Windows PowerShell, run
+
+~~~powershell
+.\reproduce.cmd
+~~~
+
+This command runs the simulations for Figures 7–13, calculates Tables 1–3, checks the results and renders Movies S1 and S2. Each run creates a new folder under `reproductions`. It contains the figures, CSV tables, MP4 movies, a log and the simulation files. The original recordings remain unchanged.
+
+Install 64-bit Python 3.12 with the Windows Python launcher, the [CUDA and Visual Studio build tools](simulations/README.md#simulation-environment), and [FFmpeg with libx264 and Arial](simulations/RENDERING.md#rendering-environment). The command creates a local Python environment and installs the required packages. Allow several hours and tens of GB of free disk space. Use `.\reproduce.cmd --check` to check the setup before starting.
+
+To regenerate the figures, tables and movies from the published recordings without a GPU or compiler, run `.\reproduce.cmd --saved`. To choose a new output folder, append `--output E:\SANC-run`.
+
 ## From isolated cells to coupled cells
 
 This repository contains the simulations for Figures 7–13, Tables 1–3 and Movies S1 and S2. We examined how SR calcium accumulated during stimulation contributes to subsequent firing in isolated and coupled sinoatrial node cells.
